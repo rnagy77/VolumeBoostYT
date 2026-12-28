@@ -18,8 +18,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Dependencies
-        run: brew install ldid xz
+      name: Setup Dependencies
+       run: |
+        brew unlink openssl@1.1 || true
+        brew install ldid xz
 
       - name: Setup Theos
         run: git clone --recursive https://github.com/theos/theos.git ${{ github.workspace }}/theos
