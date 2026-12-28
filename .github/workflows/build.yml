@@ -32,6 +32,10 @@ jobs:
           mkdir -p ${{ github.workspace }}/theos/toolchain/linux/iphone
           tar -xvf toolchain.tar.lzma -C ${{ github.workspace }}/theos/toolchain/linux/iphone
           rm toolchain.tar.lzma
+          echo "=== Toolchain contents ==="
+          find ${{ github.workspace }}/theos/toolchain -maxdepth 5 -type f -name clang -print
+          echo "=== Download archive contents ==="
+          tar -tf toolchain.tar.lzma | head -30
           
       - name: Setup iOS SDKs
         run: |
