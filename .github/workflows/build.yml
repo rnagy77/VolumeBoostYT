@@ -26,6 +26,13 @@ jobs:
       - name: Setup Theos
         run: git clone --recursive https://github.com/theos/theos.git ${{ github.workspace }}/theos
 
+      - name: Setup iPhone Toolchain
+        run: |
+          curl -L https://github.com/sbingner/llvm-project/releases/latest/download/linux-ios-arm64e-clang-toolchain.tar.lzma -o toolchain.tar.lzma
+          mkdir -p ${{ github.workspace }}/theos/toolchain/linux/iphone
+          tar -xvf toolchain.tar.lzma -C ${{ github.workspace }}/theos/toolchain/linux/iphone
+          rm toolchain.tar.lzma
+          
       - name: Setup iOS SDKs
         run: |
           rm -rf ${{ github.workspace }}/theos/sdks
