@@ -37,6 +37,7 @@ jobs:
           
       - name: Setup iOS SDKs
         run: |
+          ${{ github.workspace }}/theos/toolchain/linux/iphone/bin/clang --version
           rm -rf ${{ github.workspace }}/theos/sdks
           git clone https://github.com/theos/sdks.git ${{ github.workspace }}/theos/sdks
           echo "=== Available iPhone SDKs ==="
