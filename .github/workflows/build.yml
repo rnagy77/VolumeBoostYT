@@ -30,12 +30,10 @@ jobs:
         run: |
           curl -L https://github.com/sbingner/llvm-project/releases/latest/download/linux-ios-arm64e-clang-toolchain.tar.lzma -o toolchain.tar.lzma
           mkdir -p ${{ github.workspace }}/theos/toolchain/linux/iphone
-          tar -xvf toolchain.tar.lzma -C ${{ github.workspace }}/theos/toolchain/linux/iphone
+          tar --lzma -xf toolchain.tar.lzma --strip-components=1 -C ${{ github.workspace }}/theos/toolchain/linux/iphone
+          chmod +x ${{ github.workspace }}/theos/toolchain/linux/iphone/bin/clang
+          ls -l ${{ github.workspace }}/theos/toolchain/linux/iphone/bin/clang
           rm toolchain.tar.lzma
-          echo "=== Toolchain contents ==="
-          find ${{ github.workspace }}/theos/toolchain -maxdepth 5 -type f -name clang -print
-          echo "=== Download archive contents ==="
-          tar -tf toolchain.tar.lzma | head -30
           
       - name: Setup iOS SDKs
         run: |
