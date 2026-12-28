@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Build VolumeBoostYT
-    runs-on: macos-15-intel
+    runs-on: macos-15
     permissions:
       contents: write
 
