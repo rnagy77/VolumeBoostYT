@@ -38,8 +38,8 @@ jobs:
       - name: Setup iOS SDKs
         run: |
           rm -rf ${{ github.workspace }}/theos/sdks
-          git clone https://github.com/theos/sdks.git ${{ github.workspace }}/theos/sdks
-
+          git clone --depth 1 --branch 16.5 https://github.com/theos/sdks.git ${{ github.workspace }}/theos/sdks
+          
       - name: Build Package
         run: |
           make clean
